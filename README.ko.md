@@ -71,18 +71,6 @@
 희소하기 때문에, 중앙 크롭으로 객체 크기를 확보하고 Dice 기반으로 체크포인트를 고르는 과정이
 "배경만 예측하는 모델"을 피하는 핵심이었습니다.
 
-## 실행 방법
-
-노트북은 Google Colab 기준으로 작성되어 있습니다(맨 위에서 구글 드라이브를 마운트합니다).
-로컬에서 실행하려면 드라이브 경로를 로컬 폴더로 바꾸고 아래 패키지를 설치하세요.
-
-```bash
-pip install torch torchvision opencv-python pillow numpy tqdm scikit-learn
-```
-
-`크롭.ipynb`로 잘라낸 데이터셋을 만든 뒤, `21013343_이상기.ipynb`에서 학습하거나
-`drone_segmentation_model.pth`를 불러와 추론할 수 있습니다.
-
 ---
 
 포트폴리오: [lsk1233.github.io](https://lsk1233.github.io)

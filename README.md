@@ -73,18 +73,6 @@ A drone occupies only a handful of pixels against a bright, low-texture sky, so 
 extremely sparse. Center-cropping keeps the object at a usable scale, and the Dice-based
 checkpointing avoids picking a model that simply predicts "background everywhere".
 
-## Running it
-
-The notebooks were written for Google Colab (they mount Google Drive at the top). To run
-locally, replace the Drive paths with local folders and install:
-
-```bash
-pip install torch torchvision opencv-python pillow numpy tqdm scikit-learn
-```
-
-Then run `크롭.ipynb` to build the cropped dataset, and `21013343_이상기.ipynb` to train or to
-load `drone_segmentation_model.pth` and run inference.
-
 ---
 
 Part of my portfolio: [lsk1233.github.io](https://lsk1233.github.io)
