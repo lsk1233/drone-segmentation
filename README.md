@@ -3,7 +3,22 @@
 Pixel-level segmentation of small UAVs in sky footage with a U-Net, trained on cropped
 aerial frames and applied to full drone videos.
 
-![input / mask](test_image/c_image00005450.jpg)
+![input frame, zoomed input, mask and overlay for three test frames](docs/example.png)
+
+*Left to right: the input frame (yellow box marks the drone), and a zoom on the drone showing the
+frame, its mask, and the mask overlaid in red. The drone covers only a few hundred pixels out of
+512 × 512.*
+
+### Video results
+
+The model was run over three clips; the rendered masks are in the repo and can be played on
+GitHub by opening the file:
+
+- [`segmentation_drone_video1.mp4`](segmentation_drone_video1.mp4)
+- [`segmentation_drone_video2.mp4`](segmentation_drone_video2.mp4)
+- [`segmentation_drone_video3.mp4`](segmentation_drone_video3.mp4)
+
+(The source clips in `drone_video/` are licensed stock footage, so they carry a watermark.)
 
 ## What's in this repo
 
