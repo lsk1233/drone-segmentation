@@ -1,5 +1,7 @@
 # Drone Video Segmentation
 
+[한국어 README](README.ko.md)
+
 Pixel-level segmentation of small UAVs in sky footage with a U-Net, trained on cropped
 aerial frames and applied to full drone videos.
 
@@ -41,6 +43,29 @@ GitHub by opening the file:
 - **Model selection** — the checkpoint with the best validation **Dice coefficient** is saved.
 - **Video inference** — frames are read with OpenCV, segmented one by one, and written back
   out at 512 × 512 with `cv2.VideoWriter`.
+
+## Design notes — why it is built this way
+
+- **U-Net, not a detector.** The goal is a pixel-level mask, and a drone is a thin, hollow
+  shape (rotor arms, gaps between props). The encoder–decoder with skip connections keeps the
+  high-resolution detail that repeated pooling would otherwise destroy.
+- **Crop first, resize second.** A raw 1920 × 1080 frame resized straight to 512 × 512 shrinks
+  the drone to a couple of pixels. `크롭.ipynb` center-crops the region the drone flies through
+  first, so the object keeps a usable size in the network input.
+- **Dice coefficient for model selection.** With ~0.1 % of pixels positive, BCE loss alone is
+  happy to predict "background everywhere". Checkpointing on validation Dice means the saved
+  model is the one that actually overlaps the drone.
+- **BatchNorm + dropout in the deeper blocks.** The training set is 600 frames from a handful of
+  clips, so the network overfits easily; regularising the wide layers was the cheapest fix.
+- **512 × 512, batch size 6.** Chosen to fit in Colab GPU memory while keeping the input large
+  enough for a small target.
+
+### Known limitations
+
+- The model runs **frame by frame** with no temporal term, so predictions flicker between frames.
+  Tracking or temporal smoothing would be the natural next step.
+- Textured backgrounds (breaking waves, rocks, cloud edges) produce false positives — visible in
+  the third result video. More negative samples from those scenes would help.
 
 ## Why it is not trivial
 
